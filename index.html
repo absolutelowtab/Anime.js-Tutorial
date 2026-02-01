@@ -1,0 +1,2366 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime.js | Учебник по JavaScript анимациям</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <style>
+        /* ===== ИСПРАВЛЕНИЯ ДЛЯ АНИМАЦИИ ПУТИ С ТРЕЙЛОМ ===== */
+        #pathExample svg {
+            display: block;
+            margin: 0 auto;
+            overflow: visible;
+        }
+        
+        #motionPath {
+            stroke: none;
+            fill: none;
+        }
+        
+        /* Делаем точку более заметной */
+        #pathDot {
+            fill: #db2777;
+            r: 6;
+            filter: drop-shadow(0 0 2px rgba(219, 39, 119, 0.5));
+            z-index: 10;
+        }
+        
+        /* Стили для трейла */
+        .trail-dot {
+            fill: #db2777;
+            opacity: 0.7;
+            r: 3;
+        }
+        
+        /* Подсветка синтаксиса для кода */
+        .keyword { color: #2563eb; font-weight: bold; }
+        .value { color: #059669; }
+        .color { color: #db2777; }
+        .string { color: #d97706; }
+        .comment { color: #6b7280; font-style: italic; }
+    </style>
+</head>
+
+<body>
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="logo">
+                <span class="logo-icon"><i class="fas fa-bolt"></i></span>
+                <span class="logo-text">Anime.js</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active"><i class="fas fa-home"></i> Главная</a></li>
+                <li><a href="#basics" class="nav-link"><i class="fas fa-book"></i> Основы</a></li>
+                <li><a href="#properties" class="nav-link"><i class="fas fa-sliders-h"></i> Свойства</a></li>
+                <li><a href="#timing" class="nav-link"><i class="fas fa-tachometer-alt"></i> Тайминг</a></li>
+                <li><a href="#controls" class="nav-link"><i class="fas fa-play-circle"></i> Управление</a></li>
+                <li><a href="#examples" class="nav-link"><i class="fas fa-magic"></i> Примеры</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1 class="hero-title">Учебник по Anime.js</h1>
+                <p class="hero-subtitle">Мощная JavaScript библиотека для создания плавных и сложных анимаций. Простые
+                    примеры для начинающих веб-разработчиков.</p>
+                <div class="hero-buttons">
+                    <a href="#basics" class="btn btn-primary">Начать обучение <i class="fas fa-arrow-down"></i></a>
+                    <a href="#examples" class="btn btn-outline">Смотреть примеры</a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="animation-demo" id="heroDemo">
+                    <div class="demo-box" id="demoBox1"></div>
+                    <div class="demo-box" id="demoBox2"></div>
+                    <div class="demo-box" id="demoBox3"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section intro-section">
+            <h2 class="section-title">Что такое Anime.js?</h2>
+            <div class="intro-content">
+                <div class="intro-text">
+                    <p><strong>Anime.js</strong> - это легковесная JavaScript библиотека для создания анимаций. Она
+                        работает с CSS свойствами, SVG, DOM атрибутами и JavaScript объектами, предоставляя простой и
+                        мощный API.</p>
+                    <p>В этом учебнике мы рассмотрим основные возможности библиотеки:</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-arrow-right"></i> <strong>Базовый синтаксис</strong> — создание простых
+                            анимаций</li>
+                        <li><i class="fas fa-arrow-right"></i> <strong>Свойства анимации</strong> — CSS, SVG, DOM и
+                            кастомные значения</li>
+                        <li><i class="fas fa-arrow-right"></i> <strong>Тайминг и easing</strong> — контроль скорости и
+                            времени</li>
+                        <li><i class="fas fa-arrow-right"></i> <strong>Управление анимациями</strong> — play, pause,
+                            reverse, restart</li>
+                        <li><i class="fas fa-arrow-right"></i> <strong>Сложные анимации</strong> — цепочки,
+                            последовательности, timeline</li>
+                    </ul>
+                    <p>Anime.js позволяет создавать сложные анимации с минимальным кодом, что делает её отличным
+                        инструментом для современных веб-приложений.</p>
+                </div>
+                <div class="intro-code">
+                    <pre><code class="javascript">// Простейшая анимация с Anime.js
+anime({
+  targets: '.element',
+  translateX: 250,
+  rotate: '1turn',
+  backgroundColor: '#2563eb',
+  duration: 1500,
+  easing: 'easeInOutSine'
+});
+
+// Анимация нескольких элементов
+anime({
+  targets: '.item',
+  translateX: anime.stagger(100),
+  rotate: anime.stagger([0, 360]),
+  delay: anime.stagger(200),
+  duration: 2000
+});</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="section tutorial-section" id="basics">
+            <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Основы Anime.js</h2>
+            <p class="section-subtitle">Начните работу с библиотекой: установка и базовый синтаксис.</p>
+
+            <div class="tutorial-card">
+                <div class="tutorial-content">
+                    <h3 class="tutorial-title">Установка и подключение</h3>
+                    <p>Есть несколько способов подключить Anime.js к вашему проекту:</p>
+
+                    <div class="properties-grid">
+                        <div class="property">
+                            <h4>CDN (рекомендуется для обучения)</h4>
+                            <pre ><code class="html" style="word-break:break-all; width: 335px; white-space: normal;">&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"&gt;&lt;/script&gt;</code></pre>
+                        </div>
+                        <div class="property">
+                            <h4>NPM / YARN</h4>
+                            <pre><code class="bash">npm install animejs
+# или
+yarn add animejs</code></pre>
+                        </div>
+                        <div class="property">
+                            <h4>ES6 Modules</h4>
+                            <pre><code class="javascript">import anime from 'animejs/lib/anime.es.js';</code></pre>
+                        </div>
+                        <div class="property">
+                            <h4>Прямое скачивание</h4>
+                            <p>Скачайте с <a href="https://animejs.com/" target="_blank">официального сайта</a> и
+                                подключите локально.</p>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <h4><i class="fas fa-lightbulb"></i> Базовая анимация</h4>
+                        <p>Создайте первую анимацию с помощью простого вызова функции <code>anime()</code>:</p>
+                        <pre><code class="javascript">// Анимация элемента с классом .box
+anime({
+  targets: '.box',
+  translateX: 250,
+  duration: 1000,
+  easing: 'easeInOutSine'
+});</code></pre>
+                        <p>Функция <code>anime()</code> принимает объект с параметрами анимации.</p>
+                    </div>
+
+                    <h3 class="tutorial-title">Основные параметры анимации</h3>
+                    <p>Каждая анимация в Anime.js настраивается с помощью параметров:</p>
+                    <div class="animated-properties">
+                        <div class="property-category">
+                            <h4>Цели анимации</h4>
+                            <ul>
+                                <li><code>targets</code> — элементы для анимации</li>
+                                <li><code>CSS селекторы</code>: <code>'.class'</code>, <code>'#id'</code></li>
+                                <li><code>DOM элементы</code>: <code>document.querySelector()</code></li>
+                                <li><code>Массивы</code>: <code>[el1, el2, el3]</code></li>
+                            </ul>
+                        </div>
+                        <div class="property-category">
+                            <h4>Свойства анимации</h4>
+                            <ul>
+                                <li><code>CSS свойства</code>: <code>translateX</code>, <code>opacity</code></li>
+                                <li><code>SVG атрибуты</code>: <code>d</code>, <code>points</code></li>
+                                <li><code>DOM атрибуты</code>: <code>value</code>, <code>max</code></li>
+                                <li><code>Объектные свойства</code>: любые значения JS</li>
+                            </ul>
+                        </div>
+                        <div class="property-category">
+                            <h4>Параметры времени</h4>
+                            <ul>
+                                <li><code>duration</code> — длительность (мс)</li>
+                                <li><code>delay</code> — задержка перед началом</li>
+                                <li><code>endDelay</code> — задержка после окончания</li>
+                                <li><code>direction</code> — направление</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tutorial-demo">
+                        <h4>Интерактивная демонстрация:</h4>
+                        <div class="demo-container">
+                            <div class="transition-demo" id="basicDemo">
+                                <div class="demo-object" id="basicObject">Anime</div>
+                            </div>
+                            <div class="demo-controls">
+                                <button class="control-btn" id="basicStart">Запустить анимацию</button>
+                                <button class="control-btn btn-outline" id="basicReset">Сбросить</button>
+                                <div class="slider-container">
+                                    <label for="basicDuration">Длительность: <span
+                                            id="basicDurationValue">1500ms</span></label>
+                                    <input type="range" id="basicDuration" min="500" max="5000" step="100" value="1500">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="demo-code">
+                            <pre><code id="basicCode">// Базовая анимация
+anime({
+  targets: '#basicObject',
+  translateX: 250,
+  rotate: '1turn',
+  scale: 1.5,
+  backgroundColor: '#059669',
+  duration: 1500,
+  easing: 'easeInOutSine',
+  complete: function(anim) {
+    console.log('Анимация завершена!');
+  }
+});</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section tutorial-section" id="properties">
+            <h2 class="section-title"><i class="fas fa-sliders-h"></i> Свойства анимации</h2>
+            <p class="section-subtitle">Какие свойства можно анимировать с помощью Anime.js.</p>
+
+            <div class="tutorial-card">
+                <div class="tutorial-content">
+                    <h3 class="tutorial-title">CSS свойства</h3>
+                    <p>Anime.js поддерживает все CSS свойства, которые могут быть анимированы:</p>
+
+                    <div class="triggers-grid">
+                        <div class="trigger-card">
+                            <div class="trigger-icon">
+                                <i class="fas fa-arrows-alt"></i>
+                            </div>
+                            <h4>Transform свойства</h4>
+                            <p>translateX/Y/Z, rotate, scale, skew</p>
+                            <pre><code class="javascript">translateX: 250,
+translateY: '2em',
+rotate: '1turn',
+scale: 2,
+skew: '20deg'</code></pre>
+                        </div>
+
+                        <div class="trigger-card">
+                            <div class="trigger-icon">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <h4>Стили и цвета</h4>
+                            <p>Цвета, фон, границы, тени</p>
+                            <pre><code class="javascript">backgroundColor: '#2563eb',
+color: '#ffffff',
+borderRadius: '50%',
+boxShadow: '0 10px 20px rgba(0,0,0,0.2)'</code></pre>
+                        </div>
+
+                        <div class="trigger-card">
+                            <div class="trigger-icon">
+                                <i class="fas fa-expand"></i>
+                            </div>
+                            <h4>Размеры и положение</h4>
+                            <p>Ширина, высота, отступы</p>
+                            <pre><code class="javascript">width: '200px',
+height: '100px',
+marginLeft: '50px',
+padding: '20px'</code></pre>
+                        </div>
+
+                        <div class="trigger-card">
+                            <div class="trigger-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <h4>Прозрачность и видимость</h4>
+                            <p>Opacity, visibility</p>
+                            <pre><code class="javascript">opacity: 0.5,
+opacity: [0, 1], // от 0 до 1
+visibility: 'visible'</code></pre>
+                        </div>
+                    </div>
+
+                    <h3 class="tutorial-title">SVG анимации</h3>
+                    <p>Anime.js отлично работает с SVG элементами:</p>
+
+                    <div class="properties-grid">
+                        <div class="property">
+                            <h4>Атрибуты пути</h4>
+                            <p>Анимация атрибута <code>d</code> у path элементов</p>
+                            <pre><code class="javascript">d: 'M10 10 L90 10 L90 90 Z'</code></pre>
+                        </div>
+                        <div class="property">
+                            <h4>Параметры линий</h4>
+                            <p>stroke-dashoffset, stroke-dasharray для эффектов рисования</p>
+                            <pre><code class="javascript">strokeDashoffset: [anime.setDashoffset, 0]</code></pre>
+                        </div>
+                        <div class="property">
+                            <h4>Координаты точек</h4>
+                            <p>Анимация атрибутов points у polygon/polyline</p>
+                            <pre><code class="javascript">// Формат points: "x1 y1 x2 y2 x3 y3"
+points: '0,0 50,0 50,50'</code></pre>
+                        </div>
+                        <div class="property">
+                            <h4>Трансформации</h4>
+                            <p>Аналогично CSS transform, но для SVG элементов</p>
+                            <pre><code class="javascript">translateX: 100,
+rotate: '45deg'</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <h4><i class="fas fa-cube"></i> Кастомные значения</h4>
+                        <p>Вы можете анимировать любые числовые значения JavaScript объектов:</p>
+                        <pre><code class="javascript">const myObject = { value: 0 };
+anime({
+  targets: myObject,
+  value: 100,
+  round: 1,
+  update: function() {
+    console.log(myObject.value);
+  }
+});</code></pre>
+                        <button class="btn btn-outline" id="customDemoBtn">Демо: кастомные значения</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section tutorial-section" id="timing">
+            <h2 class="section-title"><i class="fas fa-tachometer-alt"></i> Тайминг и Easing</h2>
+            <p class="section-subtitle">Контроль скорости, задержек и функций плавности анимаций.</p>
+
+            <div class="tutorial-card">
+                <div class="tutorial-content">
+                    <h3 class="tutorial-title">Длительность и задержки</h3>
+                    <p>Контролируйте временные параметры анимации:</p>
+
+                    <div class="properties-grid">
+                        <div class="property">
+                            <h4><code>duration</code></h4>
+                            <p>Длительность анимации в миллисекундах. По умолчанию: 1000ms.</p>
+                            <pre><code>duration: 2000 // 2 секунды</code></pre>
+                        </div>
+                        <div class="property">
+                            <h4><code>delay</code></h4>
+                            <p>Задержка перед началом анимации.</p>
+                            <pre><code>delay: 500 // 0.5 секунды</code></pre>
+                        </div>
+                        <div class="property">
+                            <h4><code>endDelay</code></h4>
+                            <p>Задержка после завершения анимации.</p>
+                            <pre><code>endDelay: 1000 // 1 секунда</code></pre>
+                        </div>
+                        <div class="property">
+                            <h4><code>direction</code></h4>
+                            <p>Направление: <code>normal</code>, <code>reverse</code>, <code>alternate</code>,
+                                <code>alternate-reverse</code>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <h3 class="tutorial-title">Функции плавности (Easing)</h3>
+                    <p>Anime.js предоставляет 31 встроенную функцию плавности:</p>
+                    
+                    <button class="btn btn-primary" id="easingDemoBtn" style="margin-bottom: 20px;">Запустить демо easing функций</button>
+
+                    <div class="timing-functions-demo">
+                        <div class="timing-function" data-timing="linear">
+                            <div class="timing-visual">
+                                <div class="timing-line"></div>
+                                <div class="timing-ball"></div>
+                            </div>
+                            <div class="timing-info">
+                                <h4><code>linear</code></h4>
+                                <p>Постоянная скорость без ускорения.</p>
+                            </div>
+                        </div>
+
+                        <div class="timing-function" data-timing="easeInOutSine">
+                            <div class="timing-visual">
+                                <div class="timing-line"></div>
+                                <div class="timing-ball"></div>
+                            </div>
+                            <div class="timing-info">
+                                <h4><code>easeInOutSine</code></h4>
+                                <p>Плавное ускорение и замедление.</p>
+                            </div>
+                        </div>
+
+                        <div class="timing-function" data-timing="easeOutElastic">
+                            <div class="timing-visual">
+                                <div class="timing-line"></div>
+                                <div class="timing-ball"></div>
+                            </div>
+                            <div class="timing-info">
+                                <h4><code>easeOutElastic</code></h4>
+                                <p>Эластичный эффект с отскоком.</p>
+                            </div>
+                        </div>
+
+                        <div class="timing-function" data-timing="easeOutBounce">
+                            <div class="timing-visual">
+                                <div class="timing-line"></div>
+                                <div class="timing-ball"></div>
+                            </div>
+                            <div class="timing-info">
+                                <h4><code>easeOutBounce</code></h4>
+                                <p>Эффект отскока в конце.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <h4><i class="fas fa-cube"></i> Кастомные easing функции</h4>
+                        <p>Вы можете создавать свои функции плавности с помощью <code>cubic-bezier</code> или массива
+                            точек:</p>
+                        <pre><code class="javascript">// Кубическая Безье кривая
+easing: 'cubicBezier(.5, .05, .1, .3)'
+
+// Массив точек (кастомная кривая)
+easing: [0.1, 0.5, 0.3, 1.0]
+
+// Spring эффект
+easing: function(t) {
+  return Math.sin(t * 10) * Math.exp(-t * 2);
+}</code></pre>
+                    </div>
+
+                    <h3 class="tutorial-title">Stagger эффекты</h3>
+                    <p>Создавайте последовательные анимации для групп элементов:</p>
+
+                    <div class="stagger-demo">
+                        <div class="stagger-container" id="staggerDemo">
+                            <div class="stagger-item"></div>
+                            <div class="stagger-item"></div>
+                            <div class="stagger-item"></div>
+                            <div class="stagger-item"></div>
+                            <div class="stagger-item"></div>
+                        </div>
+                        <div class="demo-controls">
+                            <button class="control-btn" id="staggerStart">Запустить stagger</button>
+                            <div class="slider-container">
+                                <label for="staggerDelay">Задержка между: <span
+                                        id="staggerDelayValue">100ms</span></label>
+                                <input type="range" id="staggerDelay" min="50" max="500" step="50" value="100">
+                            </div>
+                        </div>
+                        <div class="demo-code">
+                            <pre><code id="staggerCode">// Stagger анимация
+anime({
+  targets: '.stagger-item',
+  translateX: 250,
+  scale: [0.5, 1],
+  opacity: [0, 1],
+  delay: anime.stagger(100), // задержка между элементами
+  duration: 1500,
+  easing: 'easeOutElastic',
+  loop: false
+});</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section tutorial-section" id="controls">
+            <h2 class="section-title"><i class="fas fa-play-circle"></i> Управление анимациями</h2>
+            <p class="section-subtitle">Контроль воспроизведения, паузы и других параметров анимаций.</p>
+
+            <div class="tutorial-card">
+                <div class="tutorial-content">
+                    <h3 class="tutorial-title">Методы управления</h3>
+                    <p>Каждая анимация возвращает объект с методами управления:</p>
+
+                    <div class="properties-grid">
+                        <div class="property">
+                            <h4><code>play()</code></h4>
+                            <p>Запускает или возобновляет анимацию.</p>
+                            <pre><code class="javascript">animation.play();</code></pre>
+                        </div>
+                        <div class="property">
+                            <h4><code>pause()</code></h4>
+                            <p>Приостанавливает анимацию.</p>
+                            <pre><code class="javascript">animation.pause();</code></pre>
+                        </div>
+                        <div class="property">
+                            <h4><code>restart()</code></h4>
+                            <p>Перезапускает анимацию с начала.</p>
+                            <pre><code class="javascript">animation.restart();</code></pre>
+                        </div>
+                        <div class="property">
+                            <h4><code>reverse()</code></h4>
+                            <p>Меняет направление анимации.</p>
+                            <pre><code class="javascript">animation.reverse();</code></pre>
+                        </div>
+                        <div class="property">
+                            <h4><code>seek()</code></h4>
+                            <p>Перемещает анимацию к определенному времени.</p>
+                            <pre><code class="javascript">animation.seek(500); // к 500ms</code></pre>
+                        </div>
+                        <div class="property">
+                            <h4><code>reset()</code></h4>
+                            <p>Сбрасывает анимацию в начальное состояние.</p>
+                            <pre><code class="javascript">animation.reset();</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <h4><i class="fas fa-gamepad"></i> Получение объекта анимации</h4>
+                        <pre><code class="javascript">// Сохраняем объект анимации в переменную
+const myAnimation = anime({
+  targets: '.box',
+  translateX: 250,
+  duration: 1000
+});
+
+// Используем методы управления
+document.querySelector('#playBtn').onclick = () => myAnimation.play();
+document.querySelector('#pauseBtn').onclick = () => myAnimation.pause();</code></pre>
+                    </div>
+
+                    <div class="controls-demo">
+                        <h4>Демонстрация управления:</h4>
+                        <div class="controls-visual">
+                            <div class="controls-object" id="controlsObject">Anime.js</div>
+                        </div>
+                        <div class="controls-panel">
+                            <button class="control-btn" id="controlsPlay">▶ Воспроизвести</button>
+                            <button class="control-btn" id="controlsPause">⏸ Пауза</button>
+                            <button class="control-btn" id="controlsRestart">↺ Перезапуск</button>
+                            <button class="control-btn" id="controlsReverse">⇄ Обратно</button>
+                            <button class="control-btn" id="controlsReset">Сбросить</button>
+                        </div>
+                        <div class="slider-container" style="margin-top: 20px;">
+                            <label for="controlsSeek">Позиция: <span id="controlsSeekValue">0ms</span></label>
+                            <input type="range" id="controlsSeek" min="0" max="2000" step="50" value="0">
+                        </div>
+                    </div>
+
+                    <h3 class="tutorial-title">Timeline - управление последовательностями</h3>
+                    <p>Создавайте сложные последовательности анимаций:</p>
+
+                    <div class="timeline-demo">
+                        <div class="timeline-container" id="timelineDemo">
+                            <div class="timeline-item" id="timeline1">1</div>
+                            <div class="timeline-item" id="timeline2">2</div>
+                            <div class="timeline-item" id="timeline3">3</div>
+                        </div>
+                        <div class="demo-controls">
+                            <button class="control-btn" id="timelineStart">Запустить timeline</button>
+                            <button class="control-btn btn-outline" id="timelinePause">Пауза</button>
+                        </div>
+                        <div class="demo-code">
+                            <pre><code id="timelineCode">// Создание timeline
+const tl = anime.timeline({
+  easing: 'easeOutExpo',
+  duration: 750
+});
+
+// Добавление анимаций в последовательность
+tl
+.add({
+  targets: '#timeline1',
+  translateX: 250,
+  backgroundColor: '#2563eb'
+})
+.add({
+  targets: '#timeline2',
+  translateX: 250,
+  backgroundColor: '#059669'
+}, '-=500') // начинать на 500ms раньше окончания предыдущей
+.add({
+  targets: '#timeline3',
+  translateX: 250,
+  backgroundColor: '#db2777'
+});</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section examples-section" id="examples">
+            <h2 class="section-title"><i class="fas fa-magic"></i> Примеры анимаций</h2>
+            <p class="section-subtitle">Практические примеры популярных анимационных эффектов с Anime.js.</p>
+
+            <div class="examples-grid">
+                <div class="example-card">
+                    <div class="example-visual">
+                        <div class="example-animation" id="pulseExample">
+                            <div class="pulse-circle"></div>
+                        </div>
+                    </div>
+                    <div class="example-content">
+                        <h3>Пульсация</h3>
+                        <p>Анимация увеличения и уменьшения с elastic easing.</p>
+                        <button class="example-btn" data-target="pulse">Запустить</button>
+                        <button class="example-code-btn" data-code="pulse">Код</button>
+                    </div>
+                </div>
+
+                <div class="example-card">
+                    <div class="example-visual">
+                        <div class="example-animation" id="morphExample">
+                            <div class="morph-box">M</div>
+                        </div>
+                    </div>
+                    <div class="example-content">
+                        <h3>Морфинг</h3>
+                        <p>Плавное изменение формы и цвета элемента.</p>
+                        <button class="example-btn" data-target="morph">Запустить</button>
+                        <button class="example-code-btn" data-code="morph">Код</button>
+                    </div>
+                </div>
+
+                <div class="example-card">
+                    <div class="example-visual">
+                        <div class="example-animation" id="textExample">
+                            <div class="text-animation">Text</div>
+                        </div>
+                    </div>
+                    <div class="example-content">
+                        <h3>Текстовая анимация</h3>
+                        <p>Поэтапное появление и движение текста.</p>
+                        <button class="example-btn" data-target="text">Запустить</button>
+                        <button class="example-code-btn" data-code="text">Код</button>
+                    </div>
+                </div>
+
+                <div class="example-card">
+                    <div class="example-visual">
+                        <div class="example-animation" id="pathExample">
+                            <svg width="120" height="120" viewBox="0 0 120 120">
+                                <!-- Путь, по которому движется частица, но не отображаем -->
+                                <path id="motionPath" d="M10,60 Q60,10 110,60" fill="none" stroke="none" />
+                                <circle id="pathDot" cx="10" cy="60" r="5" fill="#db2777"></circle>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="example-content">
+                        <h3>Движение</h3>
+                        <p>Анимация движения элемента.</p>
+                        <button class="example-btn" data-target="path">Запустить</button>
+                        <button class="example-code-btn" data-code="path">Код</button>
+                    </div>
+                </div>
+
+                <div class="example-card">
+                    <div class="example-visual">
+                        <div class="example-animation" id="waveExample">
+                            <div class="wave-container">
+                                <div class="wave-dot"></div>
+                                <div class="wave-dot"></div>
+                                <div class="wave-dot"></div>
+                                <div class="wave-dot"></div>
+                                <div class="wave-dot"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="example-content">
+                        <h3>Волновая анимация</h3>
+                        <p>Stagger эффект для группы элементов.</p>
+                        <button class="example-btn" data-target="wave">Запустить</button>
+                        <button class="example-code-btn" data-code="wave">Код</button>
+                    </div>
+                </div>
+
+                <div class="example-card">
+                    <div class="example-visual">
+                        <div class="example-animation" id="particlesExample">
+                            <div class="particles-container">
+                                <div class="particle"></div>
+                                <div class="particle"></div>
+                                <div class="particle"></div>
+                                <div class="particle"></div>
+                                <div class="particle"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="example-content">
+                        <h3>Частицы</h3>
+                        <p>Анимация разлетающихся элементов в случайных направлениях.</p>
+                        <button class="example-btn" data-target="particles">Запустить</button>
+                        <button class="example-code-btn" data-code="particles">Код</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="advanced-examples">
+                <h3 class="tutorial-title">Продвинутые примеры</h3>
+                <p>Сложные анимации с использованием комбинации техник:</p>
+
+                <div class="advanced-example" id="advancedExample1">
+                    <h4>Интерактивная анимация</h4>
+                    <div class="interactive-container" id="interactiveDemo">
+                        <div class="interactive-box" id="interactiveBox">Наведи курсор</div>
+                    </div>
+                    <p>Анимация, реагирующая на движения мыши.</p>
+                    <button class="example-btn" data-target="interactive">Запустить демо</button>
+                    <button class="example-code-btn" data-code="interactive">Код</button>
+                </div>
+
+                <div class="advanced-example" id="advancedExample2">
+                    <h4>Анимация загрузки</h4>
+                    <div class="loading-animation" id="loadingAnimation">
+                        <div class="loading-circle"></div>
+                        <div class="loading-circle"></div>
+                        <div class="loading-circle"></div>
+                    </div>
+                    <p>Стильный индикатор загрузки с Anime.js.</p>
+                    <button class="example-btn" data-target="loading">Запустить</button>
+                    <button class="example-code-btn" data-code="loading">Код</button>
+                </div>
+
+                <div class="advanced-example" id="advancedExample3">
+                    <h4>3D трансформации</h4>
+                    <div class="transform-3d" id="transform3D">
+                        <div class="cube-face front">Front</div>
+                        <div class="cube-face back">Back</div>
+                    </div>
+                    <p>3D трансформации с perspective и rotate3d.</p>
+                    <button class="example-btn" id="transform3DBtn">Запустить</button>
+                    <button class="example-code-btn" data-code="transform3d">Код</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section cheatsheet-section">
+            <h2 class="section-title"><i class="fas fa-clipboard-list"></i> Шпаргалка по Anime.js</h2>
+            <p class="section-subtitle">Основные методы и свойства для быстрого доступа.</p>
+
+            <div class="cheatsheet-grid">
+                <div class="cheatsheet-card">
+                    <h3>Базовый синтаксис</h3>
+                    <table class="cheatsheet-table">
+                        <tr>
+                            <th>Параметр</th>
+                            <th>Описание</th>
+                            <th>Пример</th>
+                        </tr>
+                        <tr>
+                            <td><code>targets</code></td>
+                            <td>Элементы для анимации</td>
+                            <td><code>'.box', document.getElementById('id')</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>duration</code></td>
+                            <td>Длительность (мс)</td>
+                            <td><code>1000, 2000</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>delay</code></td>
+                            <td>Задержка (мс)</td>
+                            <td><code>500, anime.stagger(100)</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>easing</code></td>
+                            <td>Функция плавности</td>
+                            <td><code>'easeInOutSine', 'easeOutElastic'</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>direction</code></td>
+                            <td>Направление</td>
+                            <td><code>'normal', 'reverse', 'alternate'</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>loop</code></td>
+                            <td>Количество повторов</td>
+                            <td><code>true, 3, false</code></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="cheatsheet-card">
+                    <h3>Свойства анимации</h3>
+                    <table class="cheatsheet-table">
+                        <tr>
+                            <th>Тип</th>
+                            <th>Свойства</th>
+                            <th>Пример</th>
+                        </tr>
+                        <tr>
+                            <td>CSS свойства</td>
+                            <td>translateX/Y, rotate, scale, opacity, backgroundColor</td>
+                            <td><code>translateX: 250, opacity: [0, 1]</code></td>
+                        </tr>
+                        <tr>
+                            <td>SVG атрибуты</td>
+                            <td>d, points, strokeDashoffset, r, cx, cy</td>
+                            <td><code>strokeDashoffset: [anime.setDashoffset, 0]</code></td>
+                        </tr>
+                        <tr>
+                            <td>DOM атрибуты</td>
+                            <td>value, max, min, width, height</td>
+                            <td><code>value: [0, 100]</code></td>
+                        </tr>
+                        <tr>
+                            <td>Объекты JS</td>
+                            <td>Любые числовые свойства</td>
+                            <td><code>myValue: 100</code></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="cheatsheet-card">
+                    <h3>Методы управления</h3>
+                    <table class="cheatsheet-table">
+                        <tr>
+                            <th>Метод</th>
+                            <th>Описание</th>
+                            <th>Пример</th>
+                        </tr>
+                        <tr>
+                            <td><code>play()</code></td>
+                            <td>Запуск/возобновление</td>
+                            <td><code>anim.play()</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>pause()</code></td>
+                            <td>Пауза</td>
+                            <td><code>anim.pause()</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>restart()</code></td>
+                            <td>Перезапуск</td>
+                            <td><code>anim.restart()</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>reverse()</code></td>
+                            <td>Обратное направление</td>
+                            <td><code>anim.reverse()</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>seek()</code></td>
+                            <td>Переход к времени</td>
+                            <td><code>anim.seek(500)</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>reset()</code></td>
+                            <td>Сброс</td>
+                            <td><code>anim.reset()</code></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="cheatsheet-card">
+                    <h3>Easing функции</h3>
+                    <table class="cheatsheet-table">
+                        <tr>
+                            <th>Категория</th>
+                            <th>Функции</th>
+                            <th>Эффект</th>
+                        </tr>
+                        <tr>
+                            <td>Линейные</td>
+                            <td><code>linear</code></td>
+                            <td>Постоянная скорость</td>
+                        </tr>
+                        <tr>
+                            <td>Синусоидальные</td>
+                            <td><code>easeInOutSine, easeOutSine</code></td>
+                            <td>Плавное ускорение</td>
+                        </tr>
+                        <tr>
+                            <td>Эластичные</td>
+                            <td><code>easeOutElastic, easeInOutElastic</code></td>
+                            <td>Эффект пружины</td>
+                        </tr>
+                        <tr>
+                            <td>Отскоки</td>
+                            <td><code>easeOutBounce, easeInBounce</code></td>
+                            <td>Эффект отскока</td>
+                        </tr>
+                        <tr>
+                            <td>Экспоненциальные</td>
+                            <td><code>easeInOutExpo, easeOutExpo</code></td>
+                            <td>Резкое ускорение</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="resources">
+                <h3 class="tutorial-title">Полезные ресурсы</h3>
+                <div class="resources-list">
+                    <a href="https://animejs.com/documentation/" class="resource-link" target="_blank">
+                        <i class="fas fa-book"></i> Официальная документация
+                    </a>
+                    <a href="https://github.com/juliangarnier/anime" class="resource-link" target="_blank">
+                        <i class="fab fa-github"></i> GitHub репозиторий
+                    </a>
+                    <a href="https://codepen.io/collection/DqBZNZ/" class="resource-link" target="_blank">
+                        <i class="fab fa-codepen"></i> Примеры на CodePen
+                    </a>
+                    <a href="https://tobiasahlin.com/blog/how-to-use-anime-js/" class="resource-link" target="_blank">
+                        <i class="fas fa-tutorial"></i> Учебник от Tobias Ahlin
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section practice-section">
+            <h2 class="section-title"><i class="fas fa-laptop-code"></i> Практическое задание</h2>
+            <p class="section-subtitle">Создайте свою анимацию с помощью Anime.js.</p>
+
+            <div class="practice-card">
+                <h3>Создайте интерактивную анимацию</h3>
+                <p>Используйте изученные методы для создания анимации с управлением:</p>
+
+                <div class="practice-task">
+                    <div class="task-instructions">
+                        <h4>Требования:</h4>
+                        <ul>
+                            <li>При нажатии на кнопку запускается анимация</li>
+                            <li>Элемент движется по траектории (вправо и вверх)</li>
+                            <li>Во время движения меняется цвет и форма</li>
+                            <li>Добавьте возможность поставить на паузу</li>
+                            <li>Реализуйте кнопку сброса анимации</li>
+                        </ul>
+
+                        <div class="code-editor" id="practiceEditor">
+                            <div class="editor-header">
+                                <span>script.js</span>
+                                <button class="editor-run" id="runPractice">Запустить код</button>
+                            </div>
+                            <div class="editor-content">
+                                <textarea id="practiceCode">// Создайте анимацию для элемента #practiceElement
+const animation = anime({
+  targets: '#practiceElement',
+  translateX: 200,
+  translateY: -100,
+  rotate: '1turn',
+  scale: [1, 1.5, 1],
+  backgroundColor: [
+    '#2563eb',
+    '#059669',
+    '#db2777',
+    '#2563eb'
+  ],
+  borderRadius: ['10px', '50%', '10px'],
+  duration: 3000,
+  easing: 'easeInOutSine',
+  direction: 'alternate',
+  autoplay: false,
+  complete: function() {
+    console.log('Практическая анимация завершена!');
+  }
+});
+
+// Не забудьте вернуть объект анимации
+animation;</textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="task-preview">
+                        <h4>Результат:</h4>
+                        <div class="preview-area">
+                            <div class="practice-visual" id="practiceVisual">
+                                <div class="practice-element" id="practiceElement"></div>
+                            </div>
+                            <div class="practice-controls">
+                                <button class="practice-button" id="practiceStart">▶ Запуск</button>
+                                <button class="practice-button" id="practicePause">⏸ Пауза</button>
+                                <button class="practice-button" id="practiceRestart">↺ Заново</button>
+                                <button class="practice-button" id="practiceReset">Сброс</button>
+                            </div>
+                        </div>
+                        <div class="task-hint">
+                            <h5><i class="fas fa-lightbulb"></i> Подсказка:</h5>
+                            <p>Используйте методы <code>play()</code>, <code>pause()</code>, <code>restart()</code> для
+                                управления анимацией.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <div class="logo">
+                    <span class="logo-icon"><i class="fas fa-bolt"></i></span>
+                    <span class="logo-text">Anime.js Учебник</span>
+                </div>
+                <p>Учебник по библиотеке Anime.js для создания современных веб-анимаций.</p>
+                <div class="footer-social">
+                    <a href="https://github.com/absolutelowtab" class="social-link" target="_blank"><i
+                            class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Разделы</h4>
+                <ul>
+                    <li><a href="#basics">Основы</a></li>
+                    <li><a href="#properties">Свойства</a></li>
+                    <li><a href="#timing">Тайминг</a></li>
+                    <li><a href="#controls">Управление</a></li>
+                    <li><a href="#examples">Примеры</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Ресурсы</h4>
+                <ul>
+                    <li><a href="https://animejs.com/documentation/" target="_blank">Официальная документация</a></li>
+                    <li><a href="https://github.com/juliangarnier/anime" target="_blank">GitHub репозиторий</a></li>
+                    <li><a href="https://codepen.io/collection/DqBZNZ/" target="_blank">Примеры на CodePen</a></li>
+                    <li><a href="https://tobiasahlin.com/blog/how-to-use-anime-js/" target="_blank">Учебник Tobias
+                            Ahlin</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h4>Обновления</h4>
+                <p>Подпишитесь на уведомления о новых уроках (не работает, в разработке).</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Ваш email" required>
+                    <button type="submit" class="btn btn-primary">Подписаться</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Учебник по Anime.js | Библиотека создана Julian Garnier</p>
+            <p class="footer-note">Все примеры кода доступны для свободного использования</p>
+        </div>
+    </footer>
+
+    <div class="modal" id="codeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Код анимации</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <pre><code id="modalCode"></code></pre>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="copyCode">Копировать код</button>
+                <button class="btn btn-primary" id="tryCode">Попробовать в редакторе</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        <div class="notification-content">
+            <span id="notificationText">Текст уведомления</span>
+        </div>
+    </div>
+
+    <script>
+        // Основной JavaScript файл для учебника по Anime.js
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Учебник по Anime.js загружен!');
+
+            // ===== ПЕРЕКЛЮЧЕНИЕ ТЕМЫ =====
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = themeToggle.querySelector('i');
+            
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            
+            updateThemeIcon(savedTheme);
+            
+            themeToggle.addEventListener('click', function() {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                
+                themeToggle.style.transform = 'scale(0.9)';
+                setTimeout(() => {
+                    themeToggle.style.transform = 'scale(1)';
+                }, 150);
+                
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                updateThemeIcon(newTheme);
+            });
+            
+            function updateThemeIcon(theme) {
+                if (theme === 'dark') {
+                    themeIcon.className = 'fas fa-sun';
+                    themeIcon.style.color = '#FFD700';
+                } else {
+                    themeIcon.className = 'fas fa-moon';
+                    themeIcon.style.color = '';
+                }
+            }
+
+            // ===== АКТИВНЫЙ ПУНКТ НАВИГАЦИИ =====
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section');
+            
+            function updateActiveLink() {
+                let currentSection = '';
+                const scrollPosition = window.scrollY + 100;
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${currentSection}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', updateActiveLink);
+            
+            // ===== ГЛАВНАЯ ДЕМОНСТРАЦИЯ =====
+            // Анимация кубиков в заголовке
+            const heroAnimation = anime({
+                targets: '.demo-box',
+                translateY: [
+                    { value: -40, duration: 800, easing: 'easeOutSine' },
+                    { value: 0, duration: 600, easing: 'easeInOutSine' }
+                ],
+                rotate: {
+                    value: ['0deg', '360deg'],
+                    duration: 2000,
+                    easing: 'easeInOutSine'
+                },
+                scale: [
+                    { value: 1.2, duration: 800, easing: 'easeOutSine' },
+                    { value: 1, duration: 600, easing: 'easeInOutSine' }
+                ],
+                delay: anime.stagger(200, { start: 500 }),
+                loop: true,
+                direction: 'alternate'
+            });
+
+            // ===== БАЗОВАЯ ДЕМОНСТРАЦИЯ =====
+            const basicStart = document.getElementById('basicStart');
+            const basicReset = document.getElementById('basicReset');
+            const basicDuration = document.getElementById('basicDuration');
+            const basicDurationValue = document.getElementById('basicDurationValue');
+            const basicObject = document.getElementById('basicObject');
+            
+            let basicAnimation;
+            
+            if (basicDuration && basicDurationValue) {
+                basicDurationValue.textContent = `${basicDuration.value}ms`;
+                basicDuration.addEventListener('input', function() {
+                    basicDurationValue.textContent = `${basicDuration.value}ms`;
+                });
+            }
+            
+            function createBasicAnimation() {
+                if (basicAnimation) basicAnimation.pause();
+                
+                basicAnimation = anime({
+                    targets: '#basicObject',
+                    translateX: 250,
+                    rotate: '1turn',
+                    scale: 1.5,
+                    backgroundColor: '#059669',
+                    duration: parseInt(basicDuration.value) || 1500,
+                    easing: 'easeInOutSine',
+                    direction: 'alternate',
+                    autoplay: true,
+                    complete: function() {
+                        showNotification('Базовая анимация завершена!', 'success');
+                    }
+                });
+            }
+            
+            if (basicStart) {
+                basicStart.addEventListener('click', function() {
+                    if (!basicAnimation || basicAnimation.completed) {
+                        createBasicAnimation();
+                        this.textContent = 'Запустить заново';
+                        this.style.background = 'linear-gradient(135deg, #059669, #10b981)';
+                    } else if (basicAnimation.paused) {
+                        basicAnimation.play();
+                        this.textContent = 'Запустить заново';
+                        this.style.background = 'linear-gradient(135deg, #059669, #10b981)';
+                    } else {
+                        basicAnimation.restart();
+                    }
+                });
+            }
+            
+            if (basicReset) {
+                basicReset.addEventListener('click', function() {
+                    if (basicAnimation) {
+                        basicAnimation.pause();
+                        basicAnimation.seek(0);
+                    }
+                    
+                    anime({
+                        targets: '#basicObject',
+                        translateX: 0,
+                        rotate: '0turn',
+                        scale: 1,
+                        backgroundColor: '#2563eb',
+                        duration: 300,
+                        easing: 'easeOutSine'
+                    });
+                    
+                    if (basicStart) {
+                        basicStart.textContent = 'Запустить анимацию';
+                        basicStart.style.background = 'linear-gradient(135deg, var(--primary-color), var(--secondary-color))';
+                    }
+                });
+            }
+            
+            // Создаем начальную анимацию
+            createBasicAnimation();
+
+            // ===== ДЕМОНСТРАЦИЯ EASING FUNCTIONS =====
+            const easingDemoBtn = document.getElementById('easingDemoBtn');
+            
+            if (easingDemoBtn) {
+                easingDemoBtn.addEventListener('click', function() {
+                    const easingTypes = [
+                        'linear',
+                        'easeInOutSine', 
+                        'easeOutElastic',
+                        'easeOutBounce'
+                    ];
+                    
+                    const demoContainer = document.querySelector('.timing-functions-demo');
+                    if (!demoContainer) return;
+                    
+                    // Останавливаем все предыдущие анимации
+                    anime.remove('.timing-ball');
+                    
+                    // Анимируем все шарики с разными easing функциями
+                    const balls = demoContainer.querySelectorAll('.timing-ball');
+                    
+                    balls.forEach((ball, index) => {
+                        if (index < easingTypes.length) {
+                            // Сбрасываем позицию
+                            ball.style.transform = 'translateX(0)';
+                            
+                            anime({
+                                targets: ball,
+                                translateX: 'calc(100% - 40px)',
+                                duration: 2000,
+                                easing: easingTypes[index],
+                                direction: 'alternate',
+                                loop: true,
+                                autoplay: true
+                            });
+                        }
+                    });
+                    
+                    this.textContent = 'Демо запущено!';
+                    this.disabled = true;
+                    
+                    setTimeout(() => {
+                        this.textContent = 'Запустить демо easing функций';
+                        this.disabled = false;
+                    }, 5000);
+                    
+                    showNotification('Демонстрация easing функций запущена!', 'success');
+                });
+                
+                // Запускаем только linear по умолчанию
+                const linearBall = document.querySelector('[data-timing="linear"] .timing-ball');
+                if (linearBall) {
+                    linearBall.style.transform = 'translateX(0)';
+                    anime({
+                        targets: linearBall,
+                        translateX: 'calc(100% - 40px)',
+                        duration: 2000,
+                        easing: 'linear',
+                        direction: 'alternate',
+                        loop: true,
+                        autoplay: true
+                    });
+                }
+            }
+
+            // ===== ДЕМОНСТРАЦИЯ STAGGER =====
+            const staggerStart = document.getElementById('staggerStart');
+            const staggerDelay = document.getElementById('staggerDelay');
+            const staggerDelayValue = document.getElementById('staggerDelayValue');
+            const staggerDemo = document.getElementById('staggerDemo');
+            
+            let staggerAnimation;
+            
+            if (staggerDelay && staggerDelayValue) {
+                staggerDelayValue.textContent = `${staggerDelay.value}ms`;
+                staggerDelay.addEventListener('input', function() {
+                    staggerDelayValue.textContent = `${staggerDelay.value}ms`;
+                });
+            }
+            
+            if (staggerStart && staggerDemo) {
+                staggerStart.addEventListener('click', function() {
+                    if (staggerAnimation) {
+                        staggerAnimation.restart();
+                        return;
+                    }
+                    
+                    staggerAnimation = anime({
+                        targets: staggerDemo.querySelectorAll('.stagger-item'),
+                        translateX: 250,
+                        scale: [0.5, 1],
+                        opacity: [0, 1],
+                        delay: anime.stagger(parseInt(staggerDelay.value) || 100),
+                        duration: 1500,
+                        easing: 'easeOutElastic',
+                        direction: 'alternate',
+                        loop: false,
+                        autoplay: true,
+                        complete: function() {
+                            showNotification('Stagger анимация завершена!', 'success');
+                        }
+                    });
+                });
+            }
+            
+            // ===== УПРАВЛЕНИЕ АНИМАЦИЯМИ =====
+            const controlsPlay = document.getElementById('controlsPlay');
+            const controlsPause = document.getElementById('controlsPause');
+            const controlsRestart = document.getElementById('controlsRestart');
+            const controlsReverse = document.getElementById('controlsReverse');
+            const controlsReset = document.getElementById('controlsReset');
+            const controlsSeek = document.getElementById('controlsSeek');
+            const controlsSeekValue = document.getElementById('controlsSeekValue');
+            const controlsObject = document.getElementById('controlsObject');
+            
+            let controlsAnimation;
+            
+            // Создаем анимацию для управления
+            controlsAnimation = anime({
+                targets: '#controlsObject',
+                translateX: 250,
+                rotate: '1turn',
+                scale: 1.5,
+                backgroundColor: ['#2563eb', '#059669', '#db2777'],
+                duration: 2000,
+                easing: 'easeInOutSine',
+                direction: 'alternate',
+                autoplay: false,
+                update: function(anim) {
+                    if (controlsSeek && controlsSeekValue) {
+                        controlsSeek.value = anim.currentTime;
+                        controlsSeekValue.textContent = `${Math.round(anim.currentTime)}ms`;
+                    }
+                }
+            });
+            
+            // Настройка слайдера
+            if (controlsSeek && controlsSeekValue) {
+                controlsSeek.max = controlsAnimation.duration;
+                controlsSeekValue.textContent = '0ms';
+                
+                controlsSeek.addEventListener('input', function() {
+                    const time = parseInt(controlsSeek.value);
+                    controlsSeekValue.textContent = `${time}ms`;
+                    controlsAnimation.seek(time);
+                });
+            }
+            
+            // Кнопки управления
+            if (controlsPlay) {
+                controlsPlay.addEventListener('click', function() {
+                    controlsAnimation.play();
+                    showNotification('Анимация запущена', 'success');
+                });
+            }
+            
+            if (controlsPause) {
+                controlsPause.addEventListener('click', function() {
+                    controlsAnimation.pause();
+                    showNotification('Анимация на паузе', 'success');
+                });
+            }
+            
+            if (controlsRestart) {
+                controlsRestart.addEventListener('click', function() {
+                    controlsAnimation.restart();
+                    controlsAnimation.play();
+                    showNotification('Анимация перезапущена', 'success');
+                });
+            }
+            
+            if (controlsReverse) {
+                controlsReverse.addEventListener('click', function() {
+                    controlsAnimation.reverse();
+                    controlsAnimation.play();
+                    showNotification('Направление изменено', 'success');
+                });
+            }
+            
+            if (controlsReset) {
+                controlsReset.addEventListener('click', function() {
+                    controlsAnimation.pause();
+                    controlsAnimation.seek(0);
+                    if (controlsSeek) {
+                        controlsSeek.value = 0;
+                        controlsSeekValue.textContent = '0ms';
+                    }
+                    showNotification('Анимация сброшена', 'success');
+                });
+            }
+
+            // ===== TIMELINE ДЕМОНСТРАЦИЯ =====
+            const timelineStart = document.getElementById('timelineStart');
+            const timelinePause = document.getElementById('timelinePause');
+            
+            let timelineAnimation;
+            
+            if (timelineStart) {
+                timelineStart.addEventListener('click', function() {
+                    if (timelineAnimation) {
+                        timelineAnimation.restart();
+                        timelineAnimation.play();
+                        return;
+                    }
+                    
+                    // Сбрасываем позиции
+                    anime({
+                        targets: '.timeline-item',
+                        translateX: 0,
+                        backgroundColor: '#4b5563',
+                        scale: 1,
+                        duration: 0
+                    });
+                    
+                    // Создаем timeline
+                    timelineAnimation = anime.timeline({
+                        easing: 'easeOutExpo',
+                        duration: 750,
+                        autoplay: true
+                    });
+                    
+                    // Добавляем анимации в последовательность
+                    timelineAnimation
+                    .add({
+                        targets: '#timeline1',
+                        translateX: 250,
+                        backgroundColor: '#2563eb',
+                        scale: 1.5
+                    })
+                    .add({
+                        targets: '#timeline2',
+                        translateX: 250,
+                        backgroundColor: '#059669',
+                        scale: 1.5
+                    }, '-=300')
+                    .add({
+                        targets: '#timeline3',
+                        translateX: 250,
+                        backgroundColor: '#db2777',
+                        scale: 1.5
+                    }, '-=300')
+                    .add({
+                        targets: ['.timeline-item'],
+                        translateX: 0,
+                        backgroundColor: '#4b5563',
+                        scale: 1,
+                        duration: 500,
+                        delay: anime.stagger(100),
+                        complete: function() {
+                            showNotification('Timeline анимация завершена', 'success');
+                        }
+                    });
+                    
+                    showNotification('Timeline анимация запущена', 'success');
+                });
+            }
+            
+            if (timelinePause) {
+                timelinePause.addEventListener('click', function() {
+                    if (timelineAnimation) {
+                        if (timelineAnimation.paused) {
+                            timelineAnimation.play();
+                            this.textContent = 'Пауза';
+                            showNotification('Timeline продолжена', 'success');
+                        } else {
+                            timelineAnimation.pause();
+                            this.textContent = 'Продолжить';
+                            showNotification('Timeline на паузе', 'success');
+                        }
+                    }
+                });
+            }
+
+            // ===== ПРИМЕРЫ АНИМАЦИЙ =====
+            const exampleButtons = document.querySelectorAll('.example-btn');
+            const exampleCodeButtons = document.querySelectorAll('.example-code-btn');
+            
+            // Коды анимаций для модального окна
+            const animationCodes = {
+                pulse: `// Анимация пульсации
+anime({
+  targets: '.pulse-circle',
+  scale: [1, 1.2, 1],
+  backgroundColor: [
+    '#2563eb',
+    '#059669',
+    '#db2777',
+    '#2563eb'
+  ],
+  duration: 1500,
+  easing: 'easeInOutSine',
+  loop: true,
+  direction: 'alternate'
+});`,
+                
+                morph: `// Анимация морфинга
+anime({
+  targets: '.morph-box',
+  borderRadius: ['10px', '50%', '10px'],
+  rotate: '1turn',
+  scale: [1, 1.5, 1],
+  backgroundColor: [
+    '#2563eb',
+    '#059669',
+    '#db2777',
+    '#2563eb'
+  ],
+  duration: 2000,
+  easing: 'easeInOutSine',
+  loop: true,
+  direction: 'alternate'
+});`,
+                
+                text: `// Текстовая анимация
+anime({
+  targets: '.text-animation',
+  translateX: 100,
+  rotate: '0.5turn',
+  scale: 1.5,
+  color: '#db2777',
+  duration: 1500,
+  easing: 'easeOutElastic',
+  direction: 'alternate',
+  loop: true
+});`,
+                
+                path: `// Движение по SVG пути с трейлом
+const path = anime.path('#motionPath');
+const dotElement = document.querySelector('#pathDot');
+const svgElement = document.querySelector('#pathExample svg');
+
+// Сбрасываем позицию точки
+anime.set(dotElement, {
+  translateX: 0,
+  translateY: 0,
+  rotate: 0
+});
+
+// Удаляем старые элементы трейла
+const oldTrail = svgElement.querySelectorAll('.trail-dot');
+oldTrail.forEach(dot => dot.remove());
+
+let trail = [];
+let lastTrailProgress = 0;
+
+const animation = anime({
+  targets: dotElement,
+  translateX: path('x'),
+  translateY: path('y'),
+  rotate: path('angle'),
+  duration: 2000,
+  easing: 'easeInOutSine',
+  loop: false,
+  autoplay: true,
+  update: function(anim) {
+    const progress = anim.progress / 100;
+    // Создаем трейл каждые 2% прогресса
+    if (progress - lastTrailProgress > 0.02) {
+      lastTrailProgress = progress;
+      const x = path('x', progress);
+      const y = path('y', progress);
+      createTrail(x, y);
+    }
+  },
+  complete: function() {
+    // Удаляем трейл через 1 секунду после завершения
+    setTimeout(() => {
+      trail.forEach(el => {
+        if (el.parentNode) {
+          el.parentNode.removeChild(el);
+        }
+      });
+      trail = [];
+    }, 1000);
+  }
+});
+
+function createTrail(x, y) {
+  const trailDot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  trailDot.setAttribute('class', 'trail-dot');
+  trailDot.setAttribute('cx', x);
+  trailDot.setAttribute('cy', y);
+  trailDot.setAttribute('r', '3');
+  trailDot.setAttribute('fill', '#db2777');
+  trailDot.setAttribute('opacity', '0.7');
+  svgElement.appendChild(trailDot);
+  trail.push(trailDot);
+
+  // Анимация исчезновения трейла
+  anime({
+    targets: trailDot,
+    r: 0,
+    opacity: 0,
+    duration: 1000,
+    easing: 'easeOutSine',
+    complete: function() {
+      if (trailDot.parentNode) {
+        trailDot.parentNode.removeChild(trailDot);
+      }
+      const index = trail.indexOf(trailDot);
+      if (index > -1) {
+        trail.splice(index, 1);
+      }
+    }
+  });
+}`,
+                
+                wave: `// Волновая анимация (stagger)
+anime({
+  targets: '.wave-dot',
+  translateY: [
+    { value: -30, duration: 500 },
+    { value: 0, duration: 500 }
+  ],
+  scale: [1, 1.5, 1],
+  opacity: [0.5, 1, 0.5],
+  delay: anime.stagger(100),
+  duration: 1500,
+  easing: 'easeInOutSine',
+  loop: true,
+  direction: 'alternate'
+});`,
+                
+                particles: `// Анимация частиц
+anime({
+  targets: '.particle',
+  translateX: function() {
+    return anime.random(-100, 100);
+  },
+  translateY: function() {
+    return anime.random(-100, 100);
+  },
+  scale: [0, 1],
+  opacity: [0, 1],
+  duration: 1500,
+  easing: 'easeOutExpo',
+  delay: anime.stagger(100),
+  complete: function() {
+    // Обратный эффект
+    anime({
+      targets: '.particle',
+      translateX: 0,
+      translateY: 0,
+      scale: 0,
+      opacity: 0,
+      duration: 1000,
+      easing: 'easeInExpo',
+      delay: anime.stagger(100)
+    });
+  }
+});`,
+                
+                interactive: `// Интерактивная анимация
+const interactiveBox = document.querySelector('.interactive-box');
+
+interactiveBox.addEventListener('mouseenter', function() {
+  anime({
+    targets: this,
+    scale: 1.2,
+    rotate: '5deg',
+    backgroundColor: '#059669',
+    duration: 300,
+    easing: 'easeOutSine'
+  });
+});
+
+interactiveBox.addEventListener('mouseleave', function() {
+  anime({
+    targets: this,
+    scale: 1,
+    rotate: '0deg',
+    backgroundColor: '#2563eb',
+    duration: 300,
+    easing: 'easeOutSine'
+  });
+});`,
+                
+                loading: `// Анимация загрузки
+anime({
+  targets: '.loading-circle',
+  translateY: [
+    { value: -20, duration: 500, easing: 'easeOutSine' },
+    { value: 0, duration: 500, easing: 'easeInSine' }
+  ],
+  backgroundColor: [
+    '#2563eb',
+    '#059669',
+    '#db2777',
+    '#2563eb'
+  ],
+  delay: anime.stagger(100),
+  loop: true,
+  direction: 'alternate'
+});`,
+                
+                transform3d: `// 3D трансформации
+anime({
+  targets: '.transform-3d',
+  rotateX: '180deg',
+  rotateY: '180deg',
+  rotateZ: '90deg',
+  scale: 1.5,
+  duration: 2000,
+  easing: 'easeInOutSine',
+  direction: 'alternate',
+  loop: true
+});`
+            };
+            
+            // Обработчики для кнопок примеров
+            exampleButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const target = this.getAttribute('data-target');
+                    
+                    // Для каждого типа анимации
+                    switch(target) {
+                        case 'pulse':
+                            anime({
+                                targets: '#pulseExample .pulse-circle',
+                                scale: [1, 1.2, 1],
+                                backgroundColor: [
+                                    '#2563eb',
+                                    '#059669',
+                                    '#db2777',
+                                    '#2563eb'
+                                ],
+                                duration: 1500,
+                                easing: 'easeInOutSine',
+                                loop: false
+                            });
+                            break;
+                            
+                        case 'morph':
+                            anime({
+                                targets: '#morphExample .morph-box',
+                                borderRadius: ['10px', '50%', '10px'],
+                                rotate: '1turn',
+                                scale: [1, 1.5, 1],
+                                backgroundColor: [
+                                    '#2563eb',
+                                    '#059669',
+                                    '#db2777',
+                                    '#2563eb'
+                                ],
+                                duration: 2000,
+                                easing: 'easeInOutSine',
+                                loop: false
+                            });
+                            break;
+                            
+                        case 'text':
+                            anime({
+                                targets: '#textExample .text-animation',
+                                translateX: 50,
+                                rotate: '0.5turn',
+                                scale: 1.5,
+                                color: '#db2777',
+                                duration: 1500,
+                                easing: 'easeOutElastic',
+                                direction: 'alternate',
+                                loop: false
+                            });
+                            break;
+                            
+                        case 'path':
+                            const pathElement = document.querySelector('#motionPath');
+                            const dotElement = document.querySelector('#pathDot');
+                            const svgElement = document.querySelector('#pathExample svg');
+                            
+                            if (pathElement && dotElement && svgElement) {
+                                // Сбрасываем позицию точки
+                                anime.set(dotElement, {
+                                    translateX: 0,
+                                    translateY: 0,
+                                    rotate: 0
+                                });
+                                
+                                // Удаляем старые элементы трейла
+                                const oldTrail = svgElement.querySelectorAll('.trail-dot');
+                                oldTrail.forEach(dot => dot.remove());
+                                
+                                // Получаем функцию пути
+                                const motionPath = anime.path(pathElement);
+                                
+                                let trail = [];
+                                let lastTrailProgress = 0;
+                                
+                                const animation = anime({
+                                    targets: dotElement,
+                                    translateX: motionPath('x'),
+                                    translateY: motionPath('y'),
+                                    rotate: motionPath('angle'),
+                                    duration: 2000,
+                                    easing: 'easeInOutSine',
+                                    loop: false,
+                                    autoplay: true,
+                                    update: function(anim) {
+                                        const progress = anim.progress / 100;
+                                        // Создаем трейл каждые 2% прогресса
+                                        if (progress - lastTrailProgress > 0.02) {
+                                            lastTrailProgress = progress;
+                                            const x = motionPath('x', progress);
+                                            const y = motionPath('y', progress);
+                                            createTrail(x, y);
+                                        }
+                                    },
+                                    complete: function() {
+                                        // Удаляем трейл через 1 секунду после завершения
+                                        setTimeout(() => {
+                                            trail.forEach(el => {
+                                                if (el.parentNode) {
+                                                    el.parentNode.removeChild(el);
+                                                }
+                                            });
+                                            trail = [];
+                                        }, 1000);
+                                    }
+                                });
+                                
+                                function createTrail(x, y) {
+                                    const trailDot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                                    trailDot.setAttribute('class', 'trail-dot');
+                                    trailDot.setAttribute('cx', x);
+                                    trailDot.setAttribute('cy', y);
+                                    trailDot.setAttribute('r', '3');
+                                    trailDot.setAttribute('fill', '#db2777');
+                                    trailDot.setAttribute('opacity', '0.7');
+                                    svgElement.appendChild(trailDot);
+                                    trail.push(trailDot);
+                                    
+                                    // Анимация исчезновения трейла
+                                    anime({
+                                        targets: trailDot,
+                                        r: 0,
+                                        opacity: 0,
+                                        duration: 1000,
+                                        easing: 'easeOutSine',
+                                        complete: function() {
+                                            if (trailDot.parentNode) {
+                                                trailDot.parentNode.removeChild(trailDot);
+                                            }
+                                            const index = trail.indexOf(trailDot);
+                                            if (index > -1) {
+                                                trail.splice(index, 1);
+                                            }
+                                        }
+                                    });
+                                }
+                            }
+                            break;
+                            
+                        case 'wave':
+                            anime({
+                                targets: '#waveExample .wave-dot',
+                                translateY: [
+                                    { value: -30, duration: 500 },
+                                    { value: 0, duration: 500 }
+                                ],
+                                scale: [1, 1.5, 1],
+                                opacity: [0.5, 1, 0.5],
+                                delay: anime.stagger(100),
+                                duration: 1500,
+                                easing: 'easeInOutSine',
+                                loop: false
+                            });
+                            break;
+                            
+                        case 'particles':
+                            anime({
+                                targets: '#particlesExample .particle',
+                                translateX: function() {
+                                    return anime.random(-50, 50);
+                                },
+                                translateY: function() {
+                                    return anime.random(-50, 50);
+                                },
+                                scale: [0, 1],
+                                opacity: [0, 1],
+                                duration: 1000,
+                                easing: 'easeOutExpo',
+                                delay: anime.stagger(100),
+                                complete: function() {
+                                    anime({
+                                        targets: '#particlesExample .particle',
+                                        translateX: 0,
+                                        translateY: 0,
+                                        scale: 0,
+                                        opacity: 0,
+                                        duration: 800,
+                                        easing: 'easeInExpo',
+                                        delay: anime.stagger(50)
+                                    });
+                                }
+                            });
+                            break;
+                            
+                        case 'interactive':
+                            // Демо-версия интерактивной анимации
+                            const interactiveBox = document.querySelector('#interactiveBox');
+                            
+                            if (interactiveBox) {
+                                anime({
+                                    targets: interactiveBox,
+                                    scale: 1.2,
+                                    rotate: '5deg',
+                                    backgroundColor: '#059669',
+                                    duration: 300,
+                                    easing: 'easeOutSine',
+                                    complete: function() {
+                                        setTimeout(() => {
+                                            anime({
+                                                targets: interactiveBox,
+                                                scale: 1,
+                                                rotate: '0deg',
+                                                backgroundColor: '#2563eb',
+                                                duration: 300,
+                                                easing: 'easeOutSine'
+                                            });
+                                        }, 1000);
+                                    }
+                                });
+                            }
+                            break;
+                            
+                        case 'loading':
+                            anime({
+                                targets: '#loadingAnimation .loading-circle',
+                                translateY: [
+                                    { value: -20, duration: 500, easing: 'easeOutSine' },
+                                    { value: 0, duration: 500, easing: 'easeInSine' }
+                                ],
+                                backgroundColor: [
+                                    '#2563eb',
+                                    '#059669',
+                                    '#db2777'
+                                ],
+                                delay: anime.stagger(100, {from: 'center'}),
+                                loop: false,
+                                direction: 'alternate'
+                            });
+                            break;
+                    }
+                    
+                    if (target) {
+                        showNotification(`Анимация "${target}" запущена`, 'success');
+                    }
+                });
+            });
+            
+            // ===== ИНИЦИАЛИЗАЦИЯ ИНТЕРАКТИВНОЙ АНИМАЦИИ =====
+            const interactiveBox = document.getElementById('interactiveBox');
+            
+            if (interactiveBox) {
+                interactiveBox.addEventListener('mouseenter', function() {
+                    anime({
+                        targets: this,
+                        scale: 1.2,
+                        rotate: '5deg',
+                        backgroundColor: '#059669',
+                        duration: 300,
+                        easing: 'easeOutSine'
+                    });
+                });
+                
+                interactiveBox.addEventListener('mouseleave', function() {
+                    anime({
+                        targets: this,
+                        scale: 1,
+                        rotate: '0deg',
+                        backgroundColor: '#2563eb',
+                        duration: 300,
+                        easing: 'easeOutSine'
+                    });
+                });
+            }
+            
+            // Кнопка 3D трансформации
+            const transform3DBtn = document.getElementById('transform3DBtn');
+            if (transform3DBtn) {
+                transform3DBtn.addEventListener('click', function() {
+                    anime({
+                        targets: '#transform3D',
+                        rotateX: '180deg',
+                        rotateY: '180deg',
+                        rotateZ: '90deg',
+                        scale: 1.5,
+                        duration: 2000,
+                        easing: 'easeInOutSine',
+                        direction: 'alternate',
+                        loop: false
+                    });
+                    
+                    showNotification('3D трансформация запущена', 'success');
+                });
+            }
+            
+            // Кнопки для показа кода
+            exampleCodeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const codeType = this.getAttribute('data-code');
+                    const card = this.closest('.example-card, .advanced-example');
+                    const title = card.querySelector('h3, h4').textContent;
+                    
+                    if (animationCodes[codeType]) {
+                        showCodeModal(title, animationCodes[codeType]);
+                    }
+                });
+            });
+            
+            // ===== ПРАКТИЧЕСКОЕ ЗАДАНИЕ =====
+            const practiceStart = document.getElementById('practiceStart');
+            const practicePause = document.getElementById('practicePause');
+            const practiceRestart = document.getElementById('practiceRestart');
+            const practiceReset = document.getElementById('practiceReset');
+            const runPractice = document.getElementById('runPractice');
+            const practiceCode = document.getElementById('practiceCode');
+            const practiceElement = document.getElementById('practiceElement');
+            
+            let practiceAnimation = null;
+            
+            // Запуск пользовательского кода
+            if (runPractice && practiceCode) {
+                runPractice.addEventListener('click', function() {
+                    const code = practiceCode.value;
+                    
+                    try {
+                        // Выполняем код пользователя
+                        const result = eval(code);
+                        
+                        // Проверяем результат
+                        if (result && typeof result.play === 'function') {
+                            practiceAnimation = result;
+                            showNotification('Анимация создана! Используйте кнопки управления.', 'success');
+                        } else {
+                            showNotification('Код должен возвращать объект анимации anime()', 'error');
+                        }
+                    } catch (error) {
+                        showNotification('Ошибка в коде: ' + error.message, 'error');
+                        console.error('JavaScript Error:', error);
+                    }
+                });
+            }
+            
+            // Кнопки управления практической анимацией
+            if (practiceStart) {
+                practiceStart.addEventListener('click', function() {
+                    if (practiceAnimation) {
+                        if (practiceAnimation.paused) {
+                            practiceAnimation.play();
+                            showNotification('Анимация продолжена', 'success');
+                        } else if (practiceAnimation.completed) {
+                            practiceAnimation.restart();
+                            practiceAnimation.play();
+                            showNotification('Анимация перезапущена', 'success');
+                        } else {
+                            practiceAnimation.play();
+                            showNotification('Анимация запущена', 'success');
+                        }
+                    } else {
+                        showNotification('Сначала создайте анимацию, нажав "Запустить код"', 'error');
+                    }
+                });
+            }
+            
+            if (practicePause) {
+                practicePause.addEventListener('click', function() {
+                    if (practiceAnimation) {
+                        if (practiceAnimation.paused) {
+                            practiceAnimation.play();
+                            this.textContent = '⏸ Пауза';
+                            showNotification('Анимация продолжена', 'success');
+                        } else {
+                            practiceAnimation.pause();
+                            this.textContent = '▶ Продолжить';
+                            showNotification('Анимация на паузе', 'success');
+                        }
+                    }
+                });
+            }
+            
+            if (practiceRestart) {
+                practiceRestart.addEventListener('click', function() {
+                    if (practiceAnimation) {
+                        practiceAnimation.restart();
+                        practiceAnimation.play();
+                        showNotification('Анимация перезапущена', 'success');
+                    }
+                });
+            }
+            
+            if (practiceReset) {
+                practiceReset.addEventListener('click', function() {
+                    if (practiceAnimation) {
+                        practiceAnimation.pause();
+                        practiceAnimation.seek(0);
+                        
+                        // Быстрый сброс стилей
+                        anime({
+                            targets: practiceElement,
+                            translateX: 0,
+                            translateY: 0,
+                            rotate: '0deg',
+                            scale: 1,
+                            backgroundColor: '#2563eb',
+                            borderRadius: '10px',
+                            duration: 300,
+                            easing: 'easeOutSine'
+                        });
+                        
+                        showNotification('Анимация сброшена', 'success');
+                    }
+                });
+            }
+            
+            // Создаем базовую анимацию для практики по умолчанию
+            practiceAnimation = anime({
+                targets: '#practiceElement',
+                translateX: 200,
+                translateY: -100,
+                rotate: '1turn',
+                scale: [1, 1.5, 1],
+                backgroundColor: [
+                    '#2563eb',
+                    '#059669',
+                    '#db2777',
+                    '#2563eb'
+                ],
+                borderRadius: ['10px', '50%', '10px'],
+                duration: 3000,
+                easing: 'easeInOutSine',
+                direction: 'alternate',
+                autoplay: false
+            });
+            
+            // ===== ПОДПИСКА НА РАССЫЛКУ =====
+            const newsletterForm = document.getElementById('newsletterForm');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const email = this.querySelector('input[type="email"]').value;
+                    
+                    setTimeout(() => {
+                        showNotification(`Спасибо за подписку! На ${email} отправлено подтверждение.`, 'success');
+                        this.reset();
+                    }, 500);
+                });
+            }
+            
+            // ===== МОДАЛЬНОЕ ОКНО =====
+            const modal = document.getElementById('codeModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalCode = document.getElementById('modalCode');
+            const modalClose = document.getElementById('modalClose');
+            const copyCodeBtn = document.getElementById('copyCode');
+            const tryCodeBtn = document.getElementById('tryCode');
+            
+            function showCodeModal(title, code) {
+                if (!modal || !modalTitle || !modalCode) return;
+                
+                modalTitle.textContent = `Код анимации: ${title}`;
+                modalCode.innerHTML = '';
+                const codeText = document.createTextNode(code);
+                modalCode.appendChild(codeText);
+                
+                modal.classList.add('show');
+                document.body.style.overflow = 'hidden';
+                highlightSyntax(modalCode);
+            }
+            
+            if (modalClose) {
+                modalClose.addEventListener('click', function() {
+                    modal.classList.remove('show');
+                    document.body.style.overflow = 'auto';
+                });
+            }
+            
+            if (modal) {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) {
+                        modal.classList.remove('show');
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            }
+            
+            if (copyCodeBtn) {
+                copyCodeBtn.addEventListener('click', function() {
+                    if (!modalCode) return;
+                    
+                    const codeToCopy = modalCode.textContent;
+                    navigator.clipboard.writeText(codeToCopy).then(() => {
+                        showNotification('Код скопирован в буфер обмена!', 'success');
+                    }).catch(err => {
+                        console.error('Ошибка копирования: ', err);
+                        showNotification('Не удалось скопировать код', 'error');
+                    });
+                });
+            }
+            
+            if (tryCodeBtn && practiceCode) {
+                tryCodeBtn.addEventListener('click', function() {
+                    if (!modalCode) return;
+                    
+                    const code = modalCode.textContent;
+                    practiceCode.value = code;
+                    
+                    document.querySelector('.practice-section').scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    
+                    modal.classList.remove('show');
+                    document.body.style.overflow = 'auto';
+                    
+                    showNotification('Код добавлен в редактор!', 'success');
+                });
+            }
+            
+            // ===== УВЕДОМЛЕНИЯ =====
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            
+            function showNotification(message, type = 'success') {
+                if (!notification || !notificationText) return;
+                
+                notificationText.textContent = message;
+                
+                if (type === 'error') {
+                    notification.style.background = 'linear-gradient(135deg, #ef4444, #f97316)';
+                } else if (type === 'warning') {
+                    notification.style.background = 'linear-gradient(135deg, #f59e0b, #fbbf24)';
+                } else {
+                    notification.style.background = 'linear-gradient(135deg, var(--primary-color), var(--secondary-color))';
+                }
+                
+                notification.classList.add('show');
+                
+                if (window.notificationTimer) {
+                    clearTimeout(window.notificationTimer);
+                }
+                
+                window.notificationTimer = setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+            
+            if (notification) {
+                notification.addEventListener('click', function() {
+                    this.classList.remove('show');
+                    if (window.notificationTimer) {
+                        clearTimeout(window.notificationTimer);
+                    }
+                });
+            }
+            
+            // ===== ПОДСВЕТКА СИНТАКСИСА =====
+            function highlightSyntax(element) {
+                if (!element) return;
+                
+                let code = element.textContent;
+                
+                const keywords = [
+                    'anime', 'targets', 'duration', 'easing', 'delay',
+                    'loop', 'direction', 'autoplay', 'complete', 'update',
+                    'translateX', 'translateY', 'rotate', 'scale', 'opacity',
+                    'backgroundColor', 'borderRadius', 'stagger', 'timeline',
+                    'play', 'pause', 'restart', 'reverse', 'seek', 'reset'
+                ];
+                
+                keywords.forEach(keyword => {
+                    const regex = new RegExp(`\\b(${keyword})\\b`, 'g');
+                    code = code.replace(regex, `<span class="keyword">$1</span>`);
+                });
+                
+                code = code.replace(/(\d+)(ms|deg|px|%)/g, '<span class="value">$1$2</span>');
+                code = code.replace(/#([0-9a-f]{3,6})\b/gi, '<span class="color">#$1</span>');
+                code = code.replace(/'(.*?)'/g, '<span class="string">\'$1\'</span>');
+                code = code.replace(/\/\/.*$/gm, '<span class="comment">$&</span>');
+                
+                element.innerHTML = code;
+            }
+            
+            // ===== ПЛАВНАЯ ПРОКРУТКА =====
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    
+                    if (href === '#' || href === '#!') return;
+                    
+                    const targetElement = document.querySelector(href);
+                    if (targetElement) {
+                        e.preventDefault();
+                        
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // ===== ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ =====
+            updateActiveLink();
+            
+            setTimeout(() => {
+                showNotification('Добро пожаловать в учебник по Anime.js! Начните изучение с раздела "Основы".', 'success');
+            }, 1000);
+            
+            // ===== ОБРАБОТЧИКИ СОБЫТИЙ КЛАВИАТУРЫ =====
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && modal && modal.classList.contains('show')) {
+                    modal.classList.remove('show');
+                    document.body.style.overflow = 'auto';
+                }
+                
+                if (e.ctrlKey && e.key === 't') {
+                    e.preventDefault();
+                    themeToggle.click();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
